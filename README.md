@@ -1,97 +1,364 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Tsuki - React Native Project
+## 📋 Mục Lục
 
-# Getting Started
+- [Tính Năng](#tính-năng)
+- [Cấu Trúc Dự Án](#cấu-trúc-dự-án)
+- [Cài Đặt](#cài-đặt)
+- [Cấu Hình](#cấu-hình)
+- [Sử Dụng](#sử-dụng)
+- [Kiến Trúc](#kiến-trúc)
+- [Scripts](#scripts)
+- [Best Practices](#best-practices)
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ✨ Tính Năng
 
-## Step 1: Start Metro
+### Core Features
+- ✅ **React Navigation** - Navigation system với TypeScript support
+- ✅ **Redux Toolkit** - State management với Redux Persist
+- ✅ **API Service Layer** - Axios với interceptors và error handling
+- ✅ **Authentication Service** - Complete auth flow với token management
+- ✅ **Theme System** - Light/Dark theme support
+- ✅ **Common Components** - Button, Input, Loading, ErrorBoundary
+- ✅ **TypeScript** - Full TypeScript support với strict mode
+- ✅ **Error Handling** - Centralized error handling và logging
+- ✅ **Storage Service** - AsyncStorage wrapper với type safety
+- ✅ **Custom Hooks** - Reusable hooks (useTheme, useDebounce, etc.)
+- ✅ **Validation Utils** - Form validation utilities
+- ✅ **Format Utils** - Date, currency, text formatting
+- ✅ **ESLint & Prettier** - Code quality và formatting
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📁 Cấu Trúc Dự Án
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+```
+Tsuki/
+├── src/
+│   ├── components/          # Reusable components
+│   │   ├── common/         # Common UI components
+│   │   └── ui/             # UI-specific components
+│   ├── screens/            # Screen components
+│   ├── navigation/         # Navigation configuration
+│   ├── services/           # Business logic services
+│   │   ├── api/           # API service
+│   │   ├── auth/          # Authentication service
+│   │   └── storage/       # Storage service
+│   ├── store/              # Redux store
+│   │   └── slices/        # Redux slices
+│   ├── hooks/              # Custom React hooks
+│   ├── utils/              # Utility functions
+│   ├── types/              # TypeScript type definitions
+│   ├── constants/          # App constants
+│   ├── themes/             # Theme configuration
+│   ├── config/             # Configuration files
+│   └── assets/             # Images, fonts, etc.
+├── android/                # Android native code
+├── ios/                    # iOS native code
+├── App.tsx                 # Root component
+└── package.json
+```
 
-```sh
-# Using npm
+## 🚀 Cài Đặt
+
+### Yêu Cầu
+
+- Node.js >= 20
+- React Native CLI
+- Android Studio (cho Android)
+- Xcode (cho iOS - macOS only)
+
+### Bước 1: Clone và Install Dependencies
+
+```bash
+# Install npm dependencies
+npm install
+
+# Install iOS dependencies (macOS only)
+cd ios && bundle install && bundle exec pod install && cd ..
+```
+
+### Bước 2: Cấu Hình Environment
+
+Copy `.env.example` thành `.env` và điều chỉnh các giá trị:
+
+```bash
+cp .env.example .env
+```
+
+### Bước 3: Chạy App
+
+```bash
+# Start Metro bundler
 npm start
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+# Run on Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# Run on iOS
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## ⚙️ Cấu Hình
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Environment Variables
 
-## Step 3: Modify your app
+Tạo file `.env` trong root directory:
 
-Now that you have successfully run the app, let's make changes!
+```env
+API_BASE_URL=http://localhost:3000/api
+API_TIMEOUT=30000
+APP_NAME=Tsuki
+ENABLE_LOGGING=true
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### TypeScript Path Aliases
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Đã cấu hình path aliases trong `tsconfig.json` và `babel.config.js`:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```typescript
+import {Button} from '@components/common';
+import {useTheme} from '@hooks';
+import {apiService} from '@services/api';
+```
 
-## Congratulations! :tada:
+### Theme Configuration
 
-You've successfully run and modified your React Native App. :partying_face:
+Chỉnh sửa theme trong `src/themes/index.ts`:
 
-### Now what?
+```typescript
+import {lightTheme, darkTheme} from '@themes';
+```
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## 📖 Sử Dụng
 
-# Troubleshooting
+### Navigation
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+```typescript
+import {useNavigation} from '@react-navigation/native';
+import {RootStackParamList} from '@types';
 
-# Learn More
+const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+navigation.navigate('Profile');
+```
 
-To learn more about React Native, take a look at the following resources:
+### Redux Store
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```typescript
+import {useAppDispatch, useAppSelector} from '@hooks';
+import {loginAsync} from '@store/slices/authSlice';
+
+const dispatch = useAppDispatch();
+const {user, isAuthenticated} = useAppSelector(state => state.auth);
+
+dispatch(loginAsync({email, password}));
+```
+
+### API Calls
+
+```typescript
+import {apiService} from '@services/api';
+
+// GET request
+const response = await apiService.get<User[]>('/users');
+
+// POST request
+const response = await apiService.post<User>('/users', userData);
+```
+
+### Authentication
+
+```typescript
+import {authService} from '@services/auth';
+
+// Login
+const {user, tokens} = await authService.login({email, password});
+
+// Check authentication
+const isAuth = await authService.isAuthenticated();
+
+// Logout
+await authService.logout();
+```
+
+### Using Components
+
+```typescript
+import {Button, Input, Loading} from '@components/common';
+
+<Button
+  title="Submit"
+  onPress={handleSubmit}
+  variant="primary"
+  loading={isLoading}
+/>
+
+<Input
+  label="Email"
+  value={email}
+  onChangeText={setEmail}
+  error={emailError}
+/>
+```
+
+### Custom Hooks
+
+```typescript
+import {useTheme, useDebounce} from '@hooks';
+
+const theme = useTheme();
+const debouncedValue = useDebounce(searchTerm, 500);
+```
+
+### Utilities
+
+```typescript
+import {validateEmail, formatDate, logger} from '@utils';
+
+// Validation
+const isValid = validateEmail(email);
+
+// Formatting
+const formatted = formatDate(new Date(), 'DD/MM/YYYY');
+
+// Logging
+logger.info('User logged in', {userId: user.id});
+```
+
+## 🏗️ Kiến Trúc
+
+### State Management
+
+- **Redux Toolkit** cho global state
+- **Redux Persist** cho persistence
+- **Async Thunks** cho async operations
+
+### API Layer
+
+- **Axios** instance với interceptors
+- Automatic token injection
+- Error handling và retry logic
+- Request/Response logging
+
+### Error Handling
+
+- Centralized error handler
+- Error boundary component
+- Logger service với levels
+- User-friendly error messages
+
+### Type Safety
+
+- Full TypeScript coverage
+- Strict mode enabled
+- Type definitions cho navigation
+- API response types
+
+## 📜 Scripts
+
+```bash
+# Development
+npm start              # Start Metro bundler
+npm start:reset        # Start Metro with cache reset
+
+# Running
+npm run android        # Run on Android
+npm run ios            # Run on iOS
+
+# Code Quality
+npm run lint           # Run ESLint
+npm run lint:fix       # Fix ESLint errors
+npm run format         # Format code with Prettier
+npm run format:check   # Check code formatting
+npm run type-check     # TypeScript type checking
+
+# Testing
+npm test               # Run tests
+npm run test:watch     # Run tests in watch mode
+npm run test:coverage  # Generate test coverage
+```
+
+## 🎯 Best Practices
+
+### Code Organization
+
+1. **Components**: Tách components thành common và UI-specific
+2. **Screens**: Mỗi screen trong file riêng
+3. **Services**: Business logic tách biệt khỏi components
+4. **Types**: Centralized type definitions
+5. **Constants**: Magic numbers và strings trong constants
+
+### Naming Conventions
+
+- **Components**: PascalCase (`Button.tsx`)
+- **Hooks**: camelCase với prefix `use` (`useTheme.ts`)
+- **Utils**: camelCase (`formatDate.ts`)
+- **Types**: PascalCase (`User.ts`)
+- **Constants**: UPPER_SNAKE_CASE (`API_BASE_URL`)
+
+### Performance
+
+- Sử dụng `React.memo` cho expensive components
+- `useMemo` và `useCallback` khi cần
+- Lazy loading cho screens lớn
+- Image optimization
+
+### Security
+
+- Không commit `.env` file
+- Secure token storage (consider react-native-keychain)
+- Validate user input
+- Sanitize API responses
+
+## 🔧 Troubleshooting
+
+### Metro Bundler Issues
+
+```bash
+npm start:reset
+# Hoặc
+rm -rf node_modules && npm install
+```
+
+### iOS Build Issues
+
+```bash
+cd ios
+rm -rf Pods Podfile.lock
+bundle exec pod install
+cd ..
+```
+
+### Android Build Issues
+
+```bash
+cd android
+./gradlew clean
+cd ..
+```
+
+### TypeScript Errors
+
+```bash
+npm run type-check
+```
+
+## 📚 Tài Liệu Tham Khảo
+
+- [React Native Docs](https://reactnative.dev/docs/getting-started)
+- [React Navigation](https://reactnavigation.org/)
+- [Redux Toolkit](https://redux-toolkit.js.org/)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+
+## 📝 License
+
+MIT
+
+## 🤝 Contributing
+
+1. Fork the project
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+---
+
+**Happy Coding! 🚀**
